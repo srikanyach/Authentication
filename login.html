@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN PAGE</title>
+    
+    <style>
+
+        body{
+            background-color:whitesmoke;
+            padding:40px  
+        
+        
+        }
+        div{
+            
+            width:400px;
+            padding:30px;
+            background-image: linear-gradient(to right,rgba(175, 192, 23, 0.74), rgba(69, 185, 16, 0.616));
+           text-align: center;
+            border-radius: 10px;
+           box-shadow: 0 4px 8px rgba(170, 11, 11, 0.2);
+        }
+        input{
+            width: 70px;;
+            height:20px;
+            background-color: rgba(202, 115, 16, 0.603);
+            border-radius: 10px;
+            padding: 10px;
+            color:white;
+        }
+          label{
+            font-size: 30px;
+        }
+         a{
+            color:white;
+            font-size:20px;
+            text-shadow: 4px;
+        }
+       
+    </style>
+</head>
+<body>
+
+     <script>
+    function  details1(){
+        let email=document.getElementById("loginemail").value;
+        let password=document.getElementById("password").value;
+        let cpassword=document.getElementById("cpassword").value;
+
+        let emailRegex=/^[a-zA-Z0-9][a-zA-Z0-9_%$+.-]+@[a-zA-Z+_]+\.[a-zA-Z]{2,3}$/
+
+     if(emailRegex.test(email)){
+            alert("Email is valid");
+        } else {
+            alert("Email is invalid");
+        }
+         if(password === cpassword && password.trim()!== "") {
+            alert("Passwords match");
+        } else {
+            alert("Passwords do not match or are empty");
+        }
+    }
+
+     document.getElementById("submit").addEventListener("click",function(e){
+        e.preventDefault();
+        details1(); 
+
+        })
+
+   
+</script>
+<center>
+<div>
+     <form>
+        <h1>Login Page</h1>
+        <label>Email:</label>
+        <input type="email" id="loginemail"><br><br>
+        <label>Password:</label>
+        <input type="password" id="password"><br><br>
+        <label>Cpassword:</label>
+        <input type="password" id="cpassword"></input><br><br>
+         <input type="submit"  value="submit" id="submit" onclick="details()" style="height: 50PX;width: 100PX;border-radius: 10px;"><br><br>
+        <P>dont have an account?<a href="index.html">sign up</a></P>
+
+    </form> 
+    </div>
+    </center>
+</body>
+
+</html>
